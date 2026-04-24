@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dv4cbn56pbe14"]
+
+[ext_resource type="Script" uid="uid://db6t5tqpefu45" path="res://scripts/Game.gd" id="1_ibkli"]
+[ext_resource type="Script" uid="uid://bd6jwyb67sqft" path="res://scripts/PinField.gd" id="2_cpr0p"]
+[ext_resource type="Texture2D" uid="uid://c17k3plk3ioov" path="res://assets/sprites/bubble2.png" id="3_cpr0p"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qbsmt"]
+friction = 0.4
+bounce = 0.65
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cpr0p"]
+size = Vector2(760, 80)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cpr0p"]
+friction = 0.4
+bounce = 0.65
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0nni"]
+size = Vector2(40, 1280)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_78awf"]
+friction = 0.4
+bounce = 0.65
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aug50"]
+size = Vector2(40, 1280)
+
+[node name="Game" type="Node2D" unique_id=261598348]
+script = ExtResource("1_ibkli")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1916101377]
+position = Vector2(360, 640)
+
+[node name="BubbleContainer" type="Node2D" parent="." unique_id=1916366647]
+
+[node name="Stage" type="Node2D" parent="." unique_id=1158546771]
+
+[node name="Floor" type="StaticBody2D" parent="Stage" unique_id=2058999298]
+physics_material_override = SubResource("PhysicsMaterial_qbsmt")
+
+[node name="@CollisionShape2D@20723" type="CollisionShape2D" parent="Stage/Floor" unique_id=1625594562]
+position = Vector2(360, 1185)
+shape = SubResource("RectangleShape2D_cpr0p")
+
+[node name="WallLeft" type="StaticBody2D" parent="Stage" unique_id=1663528126]
+physics_material_override = SubResource("PhysicsMaterial_cpr0p")
+
+[node name="@CollisionShape2D@20724" type="CollisionShape2D" parent="Stage/WallLeft" unique_id=2091318831]
+position = Vector2(20, 640)
+shape = SubResource("RectangleShape2D_s0nni")
+
+[node name="WallRight" type="StaticBody2D" parent="Stage" unique_id=485669098]
+physics_material_override = SubResource("PhysicsMaterial_78awf")
+
+[node name="@CollisionShape2D@20725" type="CollisionShape2D" parent="Stage/WallRight" unique_id=711868407]
+position = Vector2(700, 640)
+shape = SubResource("RectangleShape2D_aug50")
+
+[node name="DangerLine" type="Line2D" parent="Stage" unique_id=1753751755]
+points = PackedVector2Array(40, 350, 680, 350)
+width = 3.0
+default_color = Color(1, 0.3, 0.3, 0.6)
+
+[node name="PinField" type="Node2D" parent="Stage" unique_id=639421767]
+script = ExtResource("2_cpr0p")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1984329911]
+
+[node name="PreviewSprite" type="Sprite2D" parent="UI" unique_id=814458278]
+visible = false
+modulate = Color(1, 1, 1, 0.75)
+position = Vector2(360, 130)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("3_cpr0p")
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=420907984]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 20.0
+text = "Score: 0"
+
+[node name="BubbleCountLabel" type="Label" parent="UI" unique_id=904535746]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 20.0
+offset_bottom = 60.0
+text = "0 / 20"
+
+[node name="NeedleButton" type="Button" parent="UI" unique_id=1497224415]
+offset_left = 550.0
+offset_top = 20.0
+offset_right = 700.0
+offset_bottom = 80.0
+text = "針を使う"
+
+[node name="NeedleCount" type="Label" parent="UI" unique_id=1163087972]
+offset_left = 590.0
+offset_top = 85.0
+offset_right = 590.0
+offset_bottom = 85.0
+text = "x0"
+
+[node name="GameOverPanel" type="ColorRect" parent="UI" unique_id=792653832]
+visible = false
+offset_right = 720.0
+offset_bottom = 1280.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="GameOverLabel" type="Label" parent="UI/GameOverPanel" unique_id=880377328]
+layout_mode = 0
+offset_top = 420.0
+offset_right = 720.0
+offset_bottom = 580.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 80
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverScore" type="Label" parent="UI/GameOverPanel" unique_id=882746076]
+layout_mode = 0
+offset_top = 530.0
+offset_right = 720.0
+offset_bottom = 610.0
+theme_override_colors/font_color = Color(1, 1, 0.8, 1)
+theme_override_font_sizes/font_size = 52
+text = "Score: 0"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="UI/GameOverPanel" unique_id=1300161175]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 690.0
+offset_right = 510.0
+offset_bottom = 770.0
+theme_override_font_sizes/font_size = 36
+text = "もう一度"
+
+[node name="HighScoreLabel" type="Label" parent="UI/GameOverPanel" unique_id=271212624]
+layout_mode = 0
+offset_top = 600.0
+offset_right = 720.0
+offset_bottom = 660.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 36
+text = "Best: 0"
+horizontal_alignment = 1
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=18295888]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://5xyyxs0d6d3l"]
+
+[ext_resource type="Script" uid="uid://6mwnm8vi65xi" path="res://scripts/Bubble.gd" id="1_pmi0y"]
+[ext_resource type="Texture2D" uid="uid://rgxl7kofplyk" path="res://assets/sprites/bubble.png" id="2_pvjwk"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4hu1"]
+friction = 0.1
+bounce = 0.75
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vy7q3"]
+radius = 20.0
+
+[node name="Bubble" type="RigidBody2D" unique_id=314234481]
+mass = 0.2
+physics_material_override = SubResource("PhysicsMaterial_g4hu1")
+gravity_scale = 0.2
+linear_damp = 0.8
+angular_damp = 8.0
+script = ExtResource("1_pmi0y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1047626562]
+shape = SubResource("CircleShape2D_vy7q3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1628251897]
+texture = ExtResource("2_pvjwk")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2031856533]
